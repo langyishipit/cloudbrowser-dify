@@ -1,0 +1,40 @@
+identity:
+  name: select_browser
+  author: langyishipit
+  label:
+    en_US: Select browser
+description:
+  human:
+    en_US: Attach to a running Chrome and get a session for the next workflow steps.
+  llm: Attach to the selected running Chrome. Pass browser_session unchanged to subsequent browser tools.
+parameters:
+  - name: browser_id
+    type: string
+    form: llm
+    required: true
+    label:
+      en_US: Browser ID
+    human_description:
+      en_US: The running browser ID from List browsers or the Cloudbrowser Console URL.
+    llm_description: The running browser's ID, including the br_ prefix.
+  - name: include_agent_session
+    type: boolean
+    form: form
+    required: false
+    default: false
+    label:
+      en_US: Return session to Agent
+    human_description:
+      en_US: Include the temporary session in the tool result so the Dify agent can continue using the selected browser.
+output_schema:
+  type: object
+  properties:
+    browser_session:
+      type: string
+      description: Private session value for the next Cloudbrowser tools in this run.
+    live_view_url:
+      type: string
+      description: The authenticated Cloudbrowser Console URL for this Chrome.
+extra:
+  python:
+    source: tools/select_browser.py

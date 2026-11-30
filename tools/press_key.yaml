@@ -1,0 +1,31 @@
+identity:
+  name: press_key
+  author: langyishipit
+  label:
+    en_US: Press key
+description:
+  human:
+    en_US: Send a key or key combination to the selected Chrome.
+  llm: Send a key or key combination to the selected Chrome.
+parameters:
+  - name: browser_session
+    type: string
+    form: llm
+    required: true
+    label:
+      en_US: Browser session
+    human_description:
+      en_US: Bind the browser_session output from Select browser.
+    llm_description: The browser_session output from Select browser. Pass it unchanged.
+  - name: key
+    type: string
+    form: llm
+    required: true
+    label:
+      en_US: Key
+    human_description:
+      en_US: Use Playwright key names, such as Escape, ArrowDown, or Control+A.
+    llm_description: Use Playwright key names, such as Escape, ArrowDown, or Control+A.
+extra:
+  python:
+    source: tools/press_key.py

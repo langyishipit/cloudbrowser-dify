@@ -1,0 +1,22 @@
+identity:
+  name: back
+  author: langyishipit
+  label:
+    en_US: Go back
+description:
+  human:
+    en_US: Go back one page in the selected Chrome’s history.
+  llm: Go back one page in the selected Chrome’s history.
+parameters:
+  - name: browser_session
+    type: string
+    form: llm
+    required: true
+    label:
+      en_US: Browser session
+    human_description:
+      en_US: Bind the browser_session output from Select browser.
+    llm_description: The browser_session output from Select browser. Pass it unchanged.
+extra:
+  python:
+    source: tools/back.py

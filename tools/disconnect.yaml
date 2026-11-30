@@ -1,0 +1,22 @@
+identity:
+  name: disconnect
+  author: langyishipit
+  label:
+    en_US: Disconnect tools
+description:
+  human:
+    en_US: Release the tool connection. Chrome stays in your workspace and follows its auto-pause settings.
+  llm: Release the tool connection after the last browser step. Browser lifecycle remains under Cloudbrowser control.
+parameters:
+  - name: browser_session
+    type: string
+    form: llm
+    required: true
+    label:
+      en_US: Browser session
+    human_description:
+      en_US: Bind the browser_session output from Select browser.
+    llm_description: The browser_session output from Select browser. Pass it unchanged.
+extra:
+  python:
+    source: tools/disconnect.py

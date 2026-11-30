@@ -1,0 +1,38 @@
+identity:
+  name: inspect_tab
+  author: langyishipit
+  label:
+    en_US: Inspect browser tab
+description:
+  human:
+    en_US: Read the visible text, title, and heading of a specific tab without navigating.
+  llm: Read the visible text, title, and heading of a specific tab without navigating.
+parameters:
+  - name: browser_id
+    type: string
+    form: llm
+    required: true
+    label:
+      en_US: Browser ID
+    human_description:
+      en_US: Use a running browser ID from List browsers or the Console URL.
+    llm_description: Use a running browser ID from List browsers or the Console URL.
+  - name: tabId
+    type: string
+    form: llm
+    required: true
+    label:
+      en_US: Tab ID
+    human_description:
+      en_US: Use a tab ID from List browser tabs.
+    llm_description: Use a tab ID from List browser tabs.
+output_schema:
+  type: object
+  properties:
+    title:
+      type: string
+    heading:
+      type: string
+extra:
+  python:
+    source: tools/inspect_tab.py

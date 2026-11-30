@@ -1,0 +1,38 @@
+identity:
+  name: list_tabs
+  author: langyishipit
+  label:
+    en_US: List browser tabs
+description:
+  human:
+    en_US: List tab IDs in a running Chrome by browser ID. Page origins are visible for allowed websites.
+  llm: List tab IDs in a running Chrome by browser ID. Page origins are visible for allowed websites.
+parameters:
+  - name: browser_id
+    type: string
+    form: llm
+    required: true
+    label:
+      en_US: Browser ID
+    human_description:
+      en_US: Use a running browser ID from List browsers or the Console URL.
+    llm_description: Use a running browser ID from List browsers or the Console URL.
+output_schema:
+  type: object
+  properties:
+    tabs:
+      type: array
+      items:
+        type: object
+        properties:
+          tabId:
+            type: string
+          origin:
+            type:
+              - string
+              - 'null'
+          blank:
+            type: boolean
+extra:
+  python:
+    source: tools/list_tabs.py

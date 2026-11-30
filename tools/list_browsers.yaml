@@ -1,0 +1,50 @@
+identity:
+  name: list_browsers
+  author: langyishipit
+  label:
+    en_US: List browsers
+description:
+  human:
+    en_US: List Chrome browsers in your Cloudbrowser workspace, including their status and Live View URL.
+  llm: List workspace browser IDs, names, and statuses. Use a running browser ID in Select browser.
+parameters:
+  - name: cursor
+    type: string
+    form: llm
+    required: false
+    label:
+      en_US: Page cursor
+    human_description:
+      en_US: Leave blank for the first page. Use the previous next_cursor to load another page.
+    llm_description: The previous next_cursor for the next page. Omit for the first page.
+  - name: limit
+    type: number
+    form: llm
+    required: false
+    label:
+      en_US: Page size
+    human_description:
+      en_US: Number of browsers to return, from 1 to 50. Defaults to 20.
+    llm_description: Number of browsers to return, from 1 to 50. Defaults to 20.
+    default: 20
+output_schema:
+  type: object
+  properties:
+    browsers:
+      type: array
+      items:
+        type: object
+        properties:
+          browserId:
+            type: string
+          name:
+            type: string
+          status:
+            type: string
+          liveViewUrl:
+            type: string
+    next_cursor:
+      type: string
+extra:
+  python:
+    source: tools/list_browsers.py

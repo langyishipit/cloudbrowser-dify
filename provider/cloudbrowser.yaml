@@ -1,0 +1,41 @@
+identity:
+  author: langyishipit
+  name: cloudbrowser
+  label:
+    en_US: Cloudbrowser
+  description:
+    en_US: Use a running Chrome from your Cloudbrowser workspace in Dify.
+  icon: icon.svg
+credentials_schema:
+  - name: api_token
+    type: secret-input
+    required: true
+    label:
+      en_US: Cloudbrowser API token
+    help:
+      en_US: Use browsers:read and browsers:operate. Add browsers:manage for lifecycle actions.
+    url: https://cloudbrowser.tv/docs/api-tokens
+tools:
+  - tools/manage_browser.yaml
+  - tools/list_tabs.yaml
+  - tools/inspect_tab.yaml
+  - tools/list_browsers.yaml
+  - tools/select_browser.yaml
+  - tools/navigate.yaml
+  - tools/snapshot.yaml
+  - tools/click.yaml
+  - tools/type_text.yaml
+  - tools/screenshot.yaml
+  - tools/back.yaml
+  - tools/fill_form.yaml
+  - tools/press_key.yaml
+  - tools/handle_dialog.yaml
+  - tools/drag.yaml
+  - tools/hover.yaml
+  - tools/select_option.yaml
+  - tools/tabs.yaml
+  - tools/wait_for.yaml
+  - tools/disconnect.yaml
+extra:
+  python:
+    source: provider/cloudbrowser.py

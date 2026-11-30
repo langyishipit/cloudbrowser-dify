@@ -1,0 +1,89 @@
+identity:
+  name: click
+  author: langyishipit
+  label:
+    en_US: Click element
+description:
+  human:
+    en_US: Click an element in the selected Chrome.
+  llm: Click an element authorized by the user. Use a reference from a fresh snapshot.
+parameters:
+  - name: browser_session
+    type: string
+    form: llm
+    required: true
+    label:
+      en_US: Browser session
+    human_description:
+      en_US: Bind the browser_session output from Select browser.
+    llm_description: The browser_session output from Select browser. Pass it unchanged.
+  - name: target
+    type: string
+    form: llm
+    required: true
+    label:
+      en_US: Element reference
+    human_description:
+      en_US: An exact reference from Read page, or a unique selector.
+    llm_description: An exact element reference from the current snapshot, or a unique selector.
+  - name: element
+    type: string
+    form: llm
+    required: false
+    label:
+      en_US: Element description
+    human_description:
+      en_US: A human-readable description of the target element.
+    llm_description: A human-readable description of the target element.
+  - name: button
+    type: select
+    form: llm
+    required: false
+    label:
+      en_US: Mouse button
+    human_description:
+      en_US: Defaults to the left mouse button.
+    llm_description: Defaults to the left mouse button.
+    options:
+      - value: left
+        label:
+          en_US: Left
+      - value: right
+        label:
+          en_US: Right
+      - value: middle
+        label:
+          en_US: Middle
+    default: left
+  - name: doubleClick
+    type: boolean
+    form: llm
+    required: false
+    label:
+      en_US: Double-click
+    human_description:
+      en_US: Send a double-click.
+    llm_description: Send a double-click.
+  - name: modifiers
+    type: array
+    form: llm
+    required: false
+    label:
+      en_US: Modifier keys
+    human_description:
+      en_US: An optional array of Alt, Control, ControlOrMeta, Meta, or Shift.
+    llm_description: An optional array of Alt, Control, ControlOrMeta, Meta, or Shift.
+    input_schema:
+      description: Modifier keys to press
+      type: array
+      items:
+        type: string
+        enum:
+          - Alt
+          - Control
+          - ControlOrMeta
+          - Meta
+          - Shift
+extra:
+  python:
+    source: tools/click.py

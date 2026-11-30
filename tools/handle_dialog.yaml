@@ -1,0 +1,47 @@
+identity:
+  name: handle_dialog
+  author: langyishipit
+  label:
+    en_US: Handle dialog
+description:
+  human:
+    en_US: Accept or dismiss an alert, confirmation, or prompt opened by the page.
+  llm: Accept or dismiss an alert, confirmation, or prompt opened by the page.
+parameters:
+  - name: browser_session
+    type: string
+    form: llm
+    required: true
+    label:
+      en_US: Browser session
+    human_description:
+      en_US: Bind the browser_session output from Select browser.
+    llm_description: The browser_session output from Select browser. Pass it unchanged.
+  - name: accept
+    type: select
+    form: llm
+    required: true
+    label:
+      en_US: Dialog action
+    human_description:
+      en_US: Accept or dismiss the current dialog.
+    llm_description: Accept or dismiss the current dialog.
+    options:
+      - value: 'true'
+        label:
+          en_US: Accept
+      - value: 'false'
+        label:
+          en_US: Dismiss
+  - name: promptText
+    type: string
+    form: llm
+    required: false
+    label:
+      en_US: Prompt text
+    human_description:
+      en_US: Optional text to enter in a prompt dialog.
+    llm_description: Optional text to enter in a prompt dialog.
+extra:
+  python:
+    source: tools/handle_dialog.py

@@ -1,0 +1,31 @@
+identity:
+  name: navigate
+  author: langyishipit
+  label:
+    en_US: Open page
+description:
+  human:
+    en_US: Open a URL enabled for Cloudbrowser MCP in the selected Chrome.
+  llm: Navigate the selected Chrome to an allowed URL, such as https://cloudbrowser.tv/docs/cli.
+parameters:
+  - name: browser_session
+    type: string
+    form: llm
+    required: true
+    label:
+      en_US: Browser session
+    human_description:
+      en_US: Bind the browser_session output from Select browser.
+    llm_description: The browser_session output from Select browser. Pass it unchanged.
+  - name: url
+    type: string
+    form: llm
+    required: true
+    label:
+      en_US: Page URL
+    human_description:
+      en_US: An HTTPS URL enabled for Cloudbrowser MCP.
+    llm_description: An HTTPS URL allowed by Cloudbrowser MCP.
+extra:
+  python:
+    source: tools/navigate.py

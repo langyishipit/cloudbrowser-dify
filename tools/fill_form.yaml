@@ -1,0 +1,66 @@
+identity:
+  name: fill_form
+  author: langyishipit
+  label:
+    en_US: Fill form fields
+description:
+  human:
+    en_US: Fill user-authorized values in several fields. Direct users to Live View for sign-in or passwords.
+  llm: Fill user-authorized values in several fields. Direct users to Live View for sign-in or passwords.
+parameters:
+  - name: browser_session
+    type: string
+    form: llm
+    required: true
+    label:
+      en_US: Browser session
+    human_description:
+      en_US: Bind the browser_session output from Select browser.
+    llm_description: The browser_session output from Select browser. Pass it unchanged.
+  - name: fields
+    type: array
+    form: llm
+    required: true
+    label:
+      en_US: Form fields
+    human_description:
+      en_US: An array of objects with target, name, type, and value. Use current element references and non-secret input values.
+    llm_description: An array of objects with target, name, type, and value. Use current element references and non-secret
+      input values.
+    input_schema:
+      type: array
+      items:
+        type: object
+        properties:
+          element:
+            description: Human-readable element description used to obtain permission to interact with the element
+            type: string
+          target:
+            type: string
+            description: Exact target element reference from the page snapshot, or a unique element selector
+          name:
+            type: string
+            description: Human-readable field name
+          type:
+            type: string
+            enum:
+              - textbox
+              - checkbox
+              - radio
+              - combobox
+              - slider
+            description: Type of the field
+          value:
+            type: string
+            description: Value to fill in the field. If the field is a checkbox, the value should be `true` or `false`. If
+              the field is a combobox, the value should be the text of the option.
+        required:
+          - target
+          - name
+          - type
+          - value
+        additionalProperties: false
+      description: Fields to fill in
+extra:
+  python:
+    source: tools/fill_form.py

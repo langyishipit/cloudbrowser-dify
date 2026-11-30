@@ -1,0 +1,91 @@
+identity:
+  name: manage_browser
+  author: langyishipit
+  label:
+    en_US: Manage browser
+description:
+  human:
+    en_US: Pause, resume, restart, or fork a Cloudbrowser browser when explicitly requested by the user.
+  llm: Pause, resume, restart, or fork a Cloudbrowser browser when explicitly requested by the user.
+parameters:
+  - name: browser_id
+    type: string
+    form: llm
+    required: true
+    label:
+      en_US: Browser ID
+    human_description:
+      en_US: Use a browser ID from List browsers. For fork, use the paused source.
+    llm_description: Use a browser ID from List browsers. For fork, use the paused source.
+  - name: action
+    type: select
+    form: llm
+    required: true
+    label:
+      en_US: Action
+    human_description:
+      en_US: Choose the lifecycle action to perform.
+    llm_description: Choose the lifecycle action to perform.
+    options:
+      - value: pause
+        label:
+          en_US: Pause
+      - value: resume
+        label:
+          en_US: Resume
+      - value: restart
+        label:
+          en_US: Restart
+      - value: fork
+        label:
+          en_US: Fork
+  - name: requestId
+    type: string
+    form: llm
+    required: true
+    label:
+      en_US: Request ID
+    human_description:
+      en_US: Use a unique request ID for each operation. Reuse it with the same inputs to check progress or retry safely.
+    llm_description: Use a unique request ID for each operation. Reuse it with the same inputs to check progress or retry
+      safely.
+  - name: name
+    type: string
+    form: llm
+    required: false
+    label:
+      en_US: New browser name
+    human_description:
+      en_US: Required for fork. Enter a name for the new browser.
+    llm_description: Required for fork. Enter a name for the new browser.
+  - name: startPaused
+    type: select
+    form: llm
+    required: false
+    label:
+      en_US: Fork startup
+    human_description:
+      en_US: For fork only. Start paused unless the user explicitly wants the copy running.
+    llm_description: For fork only. Start paused unless the user explicitly wants the copy running.
+    options:
+      - value: 'true'
+        label:
+          en_US: Start paused
+      - value: 'false'
+        label:
+          en_US: Start running
+    default: 'true'
+output_schema:
+  type: object
+  properties:
+    operation_id:
+      type: string
+    browser_id:
+      type: string
+    status:
+      type: string
+    live_view_url:
+      type: string
+extra:
+  python:
+    source: tools/manage_browser.py

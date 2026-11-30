@@ -1,0 +1,58 @@
+identity:
+  name: drag
+  author: langyishipit
+  label:
+    en_US: Drag element
+description:
+  human:
+    en_US: Drag an element to another element in the selected Chrome.
+  llm: Drag an element to another element in the selected Chrome.
+parameters:
+  - name: browser_session
+    type: string
+    form: llm
+    required: true
+    label:
+      en_US: Browser session
+    human_description:
+      en_US: Bind the browser_session output from Select browser.
+    llm_description: The browser_session output from Select browser. Pass it unchanged.
+  - name: startTarget
+    type: string
+    form: llm
+    required: true
+    label:
+      en_US: Start element reference
+    human_description:
+      en_US: An exact reference or unique selector for the source element.
+    llm_description: An exact reference or unique selector for the source element.
+  - name: endTarget
+    type: string
+    form: llm
+    required: true
+    label:
+      en_US: End element reference
+    human_description:
+      en_US: An exact reference or unique selector for the destination element.
+    llm_description: An exact reference or unique selector for the destination element.
+  - name: startElement
+    type: string
+    form: llm
+    required: false
+    label:
+      en_US: Start element description
+    human_description:
+      en_US: A human-readable description of the source element.
+    llm_description: A human-readable description of the source element.
+  - name: endElement
+    type: string
+    form: llm
+    required: false
+    label:
+      en_US: End element description
+    human_description:
+      en_US: A human-readable description of the destination element.
+    llm_description: A human-readable description of the destination element.
+extra:
+  python:
+    source: tools/drag.py

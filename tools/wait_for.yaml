@@ -1,0 +1,49 @@
+identity:
+  name: wait_for
+  author: langyishipit
+  label:
+    en_US: Wait for page
+description:
+  human:
+    en_US: Wait for text to appear or disappear, or wait a given number of seconds.
+  llm: Wait for text to appear or disappear, or wait a given number of seconds.
+parameters:
+  - name: browser_session
+    type: string
+    form: llm
+    required: true
+    label:
+      en_US: Browser session
+    human_description:
+      en_US: Bind the browser_session output from Select browser.
+    llm_description: The browser_session output from Select browser. Pass it unchanged.
+  - name: time
+    type: number
+    form: llm
+    required: false
+    label:
+      en_US: Seconds
+    human_description:
+      en_US: Wait time or text condition timeout in seconds. The MCP server applies its own limits.
+    llm_description: Wait time or text condition timeout in seconds. The MCP server applies its own limits.
+  - name: text
+    type: string
+    form: llm
+    required: false
+    label:
+      en_US: Text to appear
+    human_description:
+      en_US: Text that should appear on the page.
+    llm_description: Text that should appear on the page.
+  - name: textGone
+    type: string
+    form: llm
+    required: false
+    label:
+      en_US: Text to disappear
+    human_description:
+      en_US: Text that should disappear from the page.
+    llm_description: Text that should disappear from the page.
+extra:
+  python:
+    source: tools/wait_for.py

@@ -1,0 +1,54 @@
+identity:
+  name: select_option
+  author: langyishipit
+  label:
+    en_US: Select dropdown options
+description:
+  human:
+    en_US: Select one or more options in a dropdown in the selected Chrome.
+  llm: Select one or more options in a dropdown in the selected Chrome.
+parameters:
+  - name: browser_session
+    type: string
+    form: llm
+    required: true
+    label:
+      en_US: Browser session
+    human_description:
+      en_US: Bind the browser_session output from Select browser.
+    llm_description: The browser_session output from Select browser. Pass it unchanged.
+  - name: target
+    type: string
+    form: llm
+    required: true
+    label:
+      en_US: Element reference
+    human_description:
+      en_US: An exact reference from Read page or a unique selector.
+    llm_description: An exact reference from Read page or a unique selector.
+  - name: element
+    type: string
+    form: llm
+    required: false
+    label:
+      en_US: Element description
+    human_description:
+      en_US: A human-readable description of the target element.
+    llm_description: A human-readable description of the target element.
+  - name: values
+    type: array
+    form: llm
+    required: true
+    label:
+      en_US: Option values
+    human_description:
+      en_US: An array of one or more option values.
+    llm_description: An array of one or more option values.
+    input_schema:
+      type: array
+      items:
+        type: string
+      description: Array of values to select in the dropdown. This can be a single value or multiple values.
+extra:
+  python:
+    source: tools/select_option.py

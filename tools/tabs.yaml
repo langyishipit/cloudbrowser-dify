@@ -1,0 +1,62 @@
+identity:
+  name: tabs
+  author: langyishipit
+  label:
+    en_US: Manage tabs
+description:
+  human:
+    en_US: List, open, select, or close tabs in the selected Chrome.
+  llm: List, open, select, or close tabs in the selected Chrome.
+parameters:
+  - name: browser_session
+    type: string
+    form: llm
+    required: true
+    label:
+      en_US: Browser session
+    human_description:
+      en_US: Bind the browser_session output from Select browser.
+    llm_description: The browser_session output from Select browser. Pass it unchanged.
+  - name: action
+    type: select
+    form: llm
+    required: true
+    label:
+      en_US: Action
+    human_description:
+      en_US: Choose a tab action.
+    llm_description: Choose a tab action.
+    options:
+      - value: list
+        label:
+          en_US: List
+      - value: new
+        label:
+          en_US: Open
+      - value: select
+        label:
+          en_US: Select
+      - value: close
+        label:
+          en_US: Close
+  - name: index
+    type: number
+    form: llm
+    required: false
+    label:
+      en_US: Tab index
+    human_description:
+      en_US: A zero-based index from the list. Use it to select or close a tab.
+    llm_description: A zero-based index from the list. Use it to select or close a tab.
+  - name: url
+    type: string
+    form: llm
+    required: false
+    label:
+      en_US: Page URL
+    human_description:
+      en_US: When opening a tab, optionally navigate to an HTTPS URL enabled for Cloudbrowser MCP.
+    llm_description: When opening a tab, optionally navigate to an HTTPS URL enabled for Cloudbrowser MCP.
+extra:
+  python:
+    source: tools/tabs.py
